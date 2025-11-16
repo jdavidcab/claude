@@ -1,0 +1,78 @@
+<div [formGroup]="form" class="parent-grid-container">
+    <gt-at-least-one-required
+        [form]="form"
+        [fields]="['initialDate', 'finalDate']">
+    </gt-at-least-one-required>
+    <mat-card-subtitle>
+        {{"operationInformation" | translate | uppercase}}
+        <mat-divider></mat-divider>
+    </mat-card-subtitle>
+    <div class="grid-container middle-gap">
+        <gt-matformfield>
+            <mat-select
+                id="branchId"
+                name="branchId"
+                formControlName="branchId"
+                placeholder="{{ 'branchId' | translate }}">
+                <mat-option>
+                    <gt-combobox-search
+                        #branchIdCbxSearch
+                    ></gt-combobox-search>
+                </mat-option>
+                <gt-combobox-options-parameter
+                    [searchControl]="branchIdCbxSearch.control"
+                    businessClass="com.sunnel.integration.jpa.businessrules.businessadmin.Branch"
+                    functionalityName="SearchNonFinancialOperation"
+                    fieldId="branchId"
+                    [orderByField]="'branchId'"
+                    [fieldDesc]="['branchId','description']"
+                ></gt-combobox-options-parameter>
+            </mat-select>
+        </gt-matformfield>
+        <gt-matformfield>
+            <mat-select
+                id="operationTypeId"
+                name="operationTypeId"
+                formControlName="operationTypeId"
+                placeholder="selectOperationType">
+                <mat-option>
+                    <gt-combobox-search #operationTypeSearch></gt-combobox-search>
+                </mat-option>
+                <gt-combobox-options-monitor
+                    [inputParameter]="operationTypeInput"
+                    [searchControl]="operationTypeSearch.control"
+                    servicePath="/Sunnel_Web/accounts/searchNonFinancialOperationType"
+                    functionalityName="SearchNonFinancialOperation"
+                    fieldId="operationTypeId"
+                    fieldDesc="operationTypeDescription">
+                </gt-combobox-options-monitor>
+            </mat-select>
+        </gt-matformfield>
+    </div>
+    <mat-card-subtitle>
+        {{"operationDate" | translate | uppercase}}
+        <mat-divider></mat-divider>
+    </mat-card-subtitle>
+    <div class="grid-container middle-gap">
+        <div class="grid-items">
+            <gt-datetime
+                id="initialDate"
+                name="initialDate"
+                label="initialDate"
+                formControlName="initialDate"
+                [startDateType]="currentDate"
+                [required]="form.controls['finalDate'].value"
+            ></gt-datetime>
+        </div>
+        <div class="grid-items">
+            <gt-datetime
+                id="finalDate"
+                name="finalDate"
+                label="finalDate"
+                formControlName="finalDate"
+                [startDateType]="currentDate"
+                [required]="form.controls['initialDate'].value"
+            ></gt-datetime>
+        </div>
+    </div>
+</div>
