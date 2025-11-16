@@ -1,0 +1,92 @@
+<form arcajs-at-least-one-required name="form" arcajs-input-parameter="inputParameter" novalidate class="panel-form">
+	<arcajs-at-least-one-required-msg />
+	<div class="col-md-12">
+		<panel data-heading="{{ 'operationInformation'|translate }}" panel-class="col-md-12">
+			<div class="form-group" ng-class="{ 'has-error': form.operationTypeId.$invalid && form.$isSubmitted }">
+				<div class="row">
+					<label class="col-xs-3" translate>operationType</label>
+					<div class="col-xs-8">
+						<arcajs-combo-box 
+							id="operationTypeId" 
+							load-from="parameter" 
+							business-class="com.sunnel.integration.jpa.businessrules.usercatalogs.NonFinancialOpType"
+							ng-model="inputParameter.operationTypeId" 
+							params = "{{ parametersMonitor }}"
+							template="operationTypeId - description"
+							placeholder="selectOperationType" 
+							select-disabled="false" 
+							search-enabled="true"
+							clear-enabled="true"
+							name="operationTypeId" 
+							arcajs-input-param-path="operationTypeId">
+						</arcajs-combo-box>
+					</div>
+					<arcajs-validation target="operationTypeId" class="col-xs-1 validation">
+						<arcajs-validation-msgs />
+					</arcajs-validation>
+				</div>
+			</div>
+			<div class="form-group" ng-class="{ 'has-error': form.branchId.$invalid && form.$isSubmitted }">
+				<div class="row">
+					<label class="col-xs-3" translate>branch</label>
+					<div class="col-xs-8">
+						<arcajs-combo-box 
+							id="branchId" 
+							load-from="parameter" 
+							business-class="com.sunnel.integration.jpa.businessrules.businessadmin.Branch"
+							ng-model="inputParameter.branchId" 
+							template="branchId - description"
+							placeholder="selectBranch" 
+							select-disabled="false" 
+							search-enabled="true"
+							clear-enabled="true" 
+							name="branchId" 
+							arcajs-input-param-path="branchId">
+						</arcajs-combo-box>
+					</div>
+					<arcajs-validation target="branchId" class="col-xs-1 validation">
+						<arcajs-validation-msgs />
+					</arcajs-validation>
+				</div>
+			</div>
+		</panel>
+		<panel data-heading="{{ 'operationDate' | translate }}" panel-class="col-md-12">
+			<div class="form-group" ng-class="{ 'has-error': form.initialDate.$invalid && form.$isSubmitted }">
+				<div class="row">
+					<label class="col-xs-3" translate>initialDate</label>
+					<div class="col-xs-4">
+						<arcajs-date-time 
+							arcajs-input-param-path="initialDate" 
+							name="initialDate"
+							ng-model="inputParameter.initialDate" 
+							ng-required="inputParameter.finalDate"
+							init-value="SYSTEM_DATE"
+							arcajs-at-least-one-required="group1">
+						</arcajs-date-time>
+					</div>
+					<arcajs-validation target="initialDate" class="col-xs-1 validation">
+						<arcajs-validation-msgs />
+					</arcajs-validation>
+				</div>
+			</div>
+			<div class="form-group" ng-class="{ 'has-error': form.finalDate.$invalid && form.$isSubmitted }">
+				<div class="row">
+					<label class="col-xs-3" translate>finalDate</label>
+					<div class="col-xs-4">
+						<arcajs-date-time 
+							arcajs-input-param-path="finalDate" 
+							name="finalDate"
+							ng-model="inputParameter.finalDate" 
+							ng-required="inputParameter.initialDate"
+							init-value="SYSTEM_DATE"
+							arcajs-at-least-one-required="group1">
+						</arcajs-date-time>
+					</div>
+					<arcajs-validation target="finalDate" class="col-xs-1 validation">
+						<arcajs-validation-msgs />
+					</arcajs-validation>
+				</div>
+			</div>
+		</panel>
+	</div>
+</form>

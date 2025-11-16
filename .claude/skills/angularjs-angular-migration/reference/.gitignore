@@ -1,0 +1,17 @@
+# AngularJS Reference Files
+# Uncomment the lines below if you don't want to commit the reference files to git
+
+# Minified JavaScript files
+# *.min.js
+# *.controller.js
+
+# Template files
+# *.tpl.html
+
+# JSON configs
+# *.json
+
+# Or ignore everything except this file and README
+# *
+# !.gitignore
+# !README.md
